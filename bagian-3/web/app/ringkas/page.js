@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useRef, useState } from "react";
 
@@ -20,7 +20,7 @@ export default function Ringkas() {
     setMemuat(true);
 
     try {
-      const r = await fetch(${API}/ringkas, {
+      const r = await fetch(`${API}/ringkas`, {
         method: "POST",
         signal: kendali.current.signal,
         headers: { "Content-Type": "application/json" },
@@ -29,16 +29,16 @@ export default function Ringkas() {
 
       if (!r.ok) {
         const errData = await r.json().catch(() => ({}));
-        throw new Error(errData.detail || Server membalas kode );
+        throw new Error(errData.detail || `Server membalas kode ${r.status}`);
       }
 
       const data = await r.json();
       setKategori(data.kategori);
-      setHasilEdit(data.poin.map((p, idx) => ${idx + 1}. ).join("\n"));
+      setHasilEdit(data.poin.map((p, idx) => `${idx + 1}. ${p}`).join("\n"));
       setAdaHasil(true);
     } catch (e) {
       if (e.name !== "AbortError") {
-        setGalat(Gagal meringkas pengumuman (). Periksa koneksi server dan coba lagi.);
+        setGalat(`Gagal meringkas pengumuman (${e.message}). Periksa koneksi server dan coba lagi.`);
       }
     } finally {
       setMemuat(false);
